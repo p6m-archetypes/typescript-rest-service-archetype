@@ -13,6 +13,10 @@ on:
         type: boolean
         default: false
 
+# Read-only token: checkout is its only user; pushes and deploys use E2E_GH_TOKEN.
+permissions:
+  contents: read
+
 jobs:
   e2e:
     runs-on: ubuntu-latest

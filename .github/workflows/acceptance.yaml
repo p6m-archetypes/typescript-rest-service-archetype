@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Read-only token: the jobs only check out the repo and run the suite.
+permissions:
+  contents: read
+
 jobs:
   acceptance:
     runs-on: ubuntu-latest
