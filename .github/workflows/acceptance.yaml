@@ -12,6 +12,8 @@ permissions:
 
 jobs:
   acceptance:
+    # The check name CM-03 requires on repos with a Prova suite (YP6M-4906).
+    name: Prova
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
