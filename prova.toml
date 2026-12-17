@@ -23,4 +23,4 @@ mysql    = "prova-rs/prova-mysql@v1"
 # YP6M-3372 window, when this pin rode the `dev` branch, is closed; the suite's `p6m-pin` reminder
 # stays silent while the pin is a released tag.
 p6m      = { git = "https://github.com/p6m-archetypes/prova-p6m-standards", tag = "v1" }
-deploy   = "p6m-archetypes/prova-p6m-deploy-loop@dev"
+deploy   = "p6m-archetypes/prova-p6m-deploy-loop@v1"
