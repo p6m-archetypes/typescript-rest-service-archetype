@@ -2,7 +2,7 @@ name: Acceptance
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -32,3 +32,12 @@ jobs:
           # -U: floating @v1 plugin pins are tag-pins, which the git cache treats as immutable —
           # force-update so a moved v1 (a spec release) is picked up on warm caches.
           args: "-U"
+
+      # The design docs are the spec (docs/design/): every claim there must be evidenced by a proof
+      # that passed in the run above, and every proof must be backed by a claim. The action leaves
+      # prova on PATH and the run record in .prova/var/.
+      - name: Every claim proven
+        run: prova attest
+
+      - name: Every proof backed by a claim
+        run: prova specs backfill

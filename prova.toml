@@ -5,9 +5,11 @@ prova = ">= 0.30"
 [run]
 proofs = ["proofs"]
 
-# CI runs the same suite; docker is the only capability a runner needs (S8b).
+# CI runs the same suite; docker is the only capability a runner needs (S8b). It heeds the
+# `p6m-pin` reminder, so a standards pin that rides a branch fails CI instead of only reminding.
 [profiles.ci]
 format = "json"
+heed = ["p6m-pin"]
 
 [profiles.e2e]
 proofs = ["e2e"]
@@ -19,8 +21,14 @@ jobs = 1
 postgres = "prova-rs/prova-postgres@v1"
 mysql    = "prova-rs/prova-mysql@v1"
 # `p6m` rides the standards suite's floating `v1` tag: a standards release moves `v1`, and the
-# fleet answers on its next run (CI passes `-U`, so a warm cache refetches the moved tag). The
-# YP6M-3372 window, when this pin rode the `dev` branch, is closed; the suite's `p6m-pin` reminder
-# stays silent while the pin is a released tag.
+# fleet answers on its next run (CI passes `-U`, so a warm cache refetches the moved tag).
 p6m      = { git = "https://github.com/p6m-archetypes/prova-p6m-standards", tag = "v1" }
 deploy   = "p6m-archetypes/prova-p6m-deploy-loop@v1"
+
+# The design docs are the spec: each normative sentence carries a `<!-- claim: id -->` anchor, and
+# each proof names the claims it proves with `covers`. `prova attest` fails on a claim no passing
+# proof covers; `prova specs backfill` fails on a proof no claim backs. The standards suite's tests
+# are backed by prova-p6m-standards' own spec, so backfill counts them by package.
+[[specs.source]]
+type = "directory"
+path = "docs/design"
