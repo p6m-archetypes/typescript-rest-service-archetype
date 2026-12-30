@@ -23,9 +23,11 @@ jobs:
           fetch-depth: 0
 
       # Tags the next version (per .version-line) and creates the GitHub release, so consumers can
-      # pin `#vX.Y` refs instead of `#dev`. Same reusable action prova-p6m-standards releases with.
+      # pin `#vX.Y` refs. The fleet's one release path (standards R5). Passing GITHUB_TOKEN keeps
+      # the push on this job's own token; without it the action would exchange an OIDC token for
+      # the p6m-ybor app's instead.
       - name: Create Release
-        uses: archetect-actions/repository-release@v1
+        uses: p6m-actions/repository-release@v1
         with:
           release_type: ${{ github.event.inputs.release_type }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
